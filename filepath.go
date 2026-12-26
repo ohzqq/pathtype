@@ -2,6 +2,7 @@ package pathtype
 
 import (
 	"io/fs"
+	"mime"
 	"path/filepath"
 	"strings"
 
@@ -159,6 +160,11 @@ func (path Path) Join(elem ...Path) Path {
 // path separator.
 func (path Path) Match(pattern string) (bool, error) {
 	return filepath.Match(pattern, string(path))
+}
+
+// Mimetype returns the mimetype of the file by extension.
+func (path Path) Mimetype() string {
+	return mime.TypeByExtension(path.Ext())
 }
 
 // Name returns the path Base without extension.
